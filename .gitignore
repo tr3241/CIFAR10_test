@@ -1,0 +1,13 @@
+# 环境与 IDE
+.venv/
+.idea/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# CIFAR-10 数据（不提交）
+data/
+*.tar.gz
+
+# QQ 作业压缩包（单独上传，不推送到 GitHub）
+CIFAR10_实验项目.zip

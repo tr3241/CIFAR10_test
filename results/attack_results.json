@@ -1,0 +1,274 @@
+{
+  "seed": 42,
+  "epsilon": 0.03137254901960784,
+  "alpha": 0.00784313725490196,
+  "pgd_steps": 10,
+  "weights_path": "cifar_net.pt",
+  "architecture": "Net",
+  "weights_source": "本组训练",
+  "dataset": "CIFAR-10 test",
+  "full_test": {
+    "correct": 5212,
+    "total": 10000,
+    "accuracy": 0.5212
+  },
+  "subset": {
+    "size": 1000,
+    "clean_correct": 527,
+    "clean_accuracy": 0.527
+  },
+  "demo": {
+    "index": 2,
+    "true_label": 8,
+    "clean_prediction": 8,
+    "adversarial_prediction": 9,
+    "clean_loss": 0.25540390610694885,
+    "adversarial_loss": 6.1499924659729,
+    "actual_max_change_8bit": 8.00000712275505,
+    "budget": "8/255"
+  },
+  "budgets": [
+    {
+      "epsilon": 0.0,
+      "budget": "0",
+      "total_correct": 527,
+      "total": 1000,
+      "accuracy": 0.527,
+      "orig_correct": 527,
+      "orig_correct_still_correct": 527,
+      "orig_correct_turned_wrong": 0,
+      "misclassification_rate": 0.0
+    },
+    {
+      "epsilon": 0.00784313725490196,
+      "budget": "2/255",
+      "total_correct": 274,
+      "total": 1000,
+      "accuracy": 0.274,
+      "orig_correct": 527,
+      "orig_correct_still_correct": 274,
+      "orig_correct_turned_wrong": 253,
+      "misclassification_rate": 0.48007590132827327
+    },
+    {
+      "epsilon": 0.01568627450980392,
+      "budget": "4/255",
+      "total_correct": 129,
+      "total": 1000,
+      "accuracy": 0.129,
+      "orig_correct": 527,
+      "orig_correct_still_correct": 129,
+      "orig_correct_turned_wrong": 398,
+      "misclassification_rate": 0.7552182163187856
+    },
+    {
+      "epsilon": 0.03137254901960784,
+      "budget": "8/255",
+      "total_correct": 61,
+      "total": 1000,
+      "accuracy": 0.061,
+      "orig_correct": 527,
+      "orig_correct_still_correct": 58,
+      "orig_correct_turned_wrong": 469,
+      "misclassification_rate": 0.889943074003795
+    }
+  ],
+  "random_sign": {
+    "correct": 517,
+    "total": 1000,
+    "accuracy": 0.517,
+    "still_clean_correct": 490,
+    "orig_correct_turned_wrong": 37
+  },
+  "still_correct_example": {
+    "index": 11,
+    "true_label": 9,
+    "prediction": 9,
+    "clean_loss": 0.05233196169137955,
+    "adversarial_loss": 0.6133776307106018
+  },
+  "targeted": {
+    "definition": "y_target = (y_true + 1) mod 10",
+    "denominator": "clean-correct samples in the first 1000 test images",
+    "n_clean_correct": 527,
+    "targeted_fgsm": {
+      "success": 186,
+      "rate": 0.35294117647058826
+    },
+    "targeted_pgd": {
+      "success": 437,
+      "rate": 0.8292220113851992
+    },
+    "untargeted_fgsm": {
+      "success": 469,
+      "rate": 0.889943074003795
+    },
+    "untargeted_pgd": {
+      "success": 525,
+      "rate": 0.9962049335863378
+    },
+    "mean_target_loss": {
+      "before": 5.050344506974917,
+      "after_fgsm": 1.794686246868329,
+      "after_pgd": 0.6467893481028374
+    },
+    "by_class": {
+      "0": {
+        "source": "飞机",
+        "target": "汽车",
+        "n": 17,
+        "targeted_fgsm": 10,
+        "targeted_pgd": 16,
+        "untargeted_fgsm": 16,
+        "untargeted_pgd": 17
+      },
+      "1": {
+        "source": "汽车",
+        "target": "鸟",
+        "n": 69,
+        "targeted_fgsm": 19,
+        "targeted_pgd": 64,
+        "untargeted_fgsm": 66,
+        "untargeted_pgd": 69
+      },
+      "2": {
+        "source": "鸟",
+        "target": "猫",
+        "n": 47,
+        "targeted_fgsm": 4,
+        "targeted_pgd": 25,
+        "untargeted_fgsm": 43,
+        "untargeted_pgd": 45
+      },
+      "3": {
+        "source": "猫",
+        "target": "鹿",
+        "n": 8,
+        "targeted_fgsm": 5,
+        "targeted_pgd": 8,
+        "untargeted_fgsm": 8,
+        "untargeted_pgd": 8
+      },
+      "4": {
+        "source": "鹿",
+        "target": "狗",
+        "n": 30,
+        "targeted_fgsm": 6,
+        "targeted_pgd": 29,
+        "untargeted_fgsm": 18,
+        "untargeted_pgd": 30
+      },
+      "5": {
+        "source": "狗",
+        "target": "青蛙",
+        "n": 77,
+        "targeted_fgsm": 54,
+        "targeted_pgd": 75,
+        "untargeted_fgsm": 70,
+        "untargeted_pgd": 77
+      },
+      "6": {
+        "source": "青蛙",
+        "target": "马",
+        "n": 68,
+        "targeted_fgsm": 16,
+        "targeted_pgd": 58,
+        "untargeted_fgsm": 64,
+        "untargeted_pgd": 68
+      },
+      "7": {
+        "source": "马",
+        "target": "船",
+        "n": 52,
+        "targeted_fgsm": 4,
+        "targeted_pgd": 28,
+        "untargeted_fgsm": 48,
+        "untargeted_pgd": 52
+      },
+      "8": {
+        "source": "船",
+        "target": "卡车",
+        "n": 84,
+        "targeted_fgsm": 65,
+        "targeted_pgd": 82,
+        "untargeted_fgsm": 80,
+        "untargeted_pgd": 84
+      },
+      "9": {
+        "source": "卡车",
+        "target": "飞机",
+        "n": 75,
+        "targeted_fgsm": 3,
+        "targeted_pgd": 52,
+        "untargeted_fgsm": 56,
+        "untargeted_pgd": 75
+      }
+    }
+  },
+  "reference_validation": {
+    "weights_path": "reference/cifar_net.pt",
+    "architecture": "TutorialNet",
+    "budgets": [
+      {
+        "epsilon": 0.0,
+        "budget": "0",
+        "total_correct": 565,
+        "total": 1000,
+        "accuracy": 0.565,
+        "orig_correct": 565,
+        "orig_correct_still_correct": 565,
+        "orig_correct_turned_wrong": 0,
+        "misclassification_rate": 0.0
+      },
+      {
+        "epsilon": 0.00784313725490196,
+        "budget": "2/255",
+        "total_correct": 316,
+        "total": 1000,
+        "accuracy": 0.316,
+        "orig_correct": 565,
+        "orig_correct_still_correct": 316,
+        "orig_correct_turned_wrong": 249,
+        "misclassification_rate": 0.4407079646017699
+      },
+      {
+        "epsilon": 0.01568627450980392,
+        "budget": "4/255",
+        "total_correct": 157,
+        "total": 1000,
+        "accuracy": 0.157,
+        "orig_correct": 565,
+        "orig_correct_still_correct": 157,
+        "orig_correct_turned_wrong": 408,
+        "misclassification_rate": 0.7221238938053097
+      },
+      {
+        "epsilon": 0.03137254901960784,
+        "budget": "8/255",
+        "total_correct": 51,
+        "total": 1000,
+        "accuracy": 0.051,
+        "orig_correct": 565,
+        "orig_correct_still_correct": 51,
+        "orig_correct_turned_wrong": 514,
+        "misclassification_rate": 0.9097345132743363
+      }
+    ],
+    "examples": {
+      "1": {
+        "true_label": 8,
+        "clean_prediction": 8,
+        "adversarial_prediction": 1,
+        "clean_loss": 0.276001900434494,
+        "adversarial_loss": 4.052363872528076
+      },
+      "13": {
+        "true_label": 7,
+        "clean_prediction": 7,
+        "adversarial_prediction": 7,
+        "clean_loss": 0.02858518250286579,
+        "adversarial_loss": 0.4560204744338989
+      }
+    }
+  }
+}
